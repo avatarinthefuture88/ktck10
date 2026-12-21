@@ -69,8 +69,9 @@
             <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="confirmReturnHome()">
                 <img src="https://drive.google.com/thumbnail?id=1-HL3XocLUbHU5yszn1YpT9ih6VvfIzxM&sz=w200" alt="Logo" class="h-9 sm:h-10 w-auto max-w-[140px] object-contain shrink-0" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-HL3XocLUbHU5yszn1YpT9ih6VvfIzxM';">
                 <div class="min-w-0">
-                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">TRƯỜNG THPT PHAN CHU TRINH - CƯ JÚT</h1>
-                    </div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">TIN HỌC 10</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block truncate">Kiểm tra Định kỳ • Bài 13–19 • Tích hợp Python IDLE</p>
+                </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
@@ -146,7 +147,10 @@
         <section id="view-student-entry" class="max-w-xl mx-auto animate-fade-in">
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-6 sm:p-8 text-white">
-                    
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        Kiểm tra định kỳ • Tin học 10 (Bài 13–19)
+                    </span>
                     <h2 id="exam-display-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">KIỂM TRA CUỐI KỲ 1 - TIN HỌC 10</h2>
                     <div class="flex flex-wrap gap-2 text-xs sm:text-sm text-emerald-50 mt-4">
                         <span class="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl">
@@ -172,10 +176,12 @@
                     <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 text-xs sm:text-sm text-emerald-950 flex gap-3">
                         <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
                         <div>
-                            <p style = "color:red" class="font-semibold mb-1">Quy định phòng thi trực tuyến:</p>
-                            <p style = "color:red" class="font-semibold mb-1">- Không thoát màn hình, không chuyển tab trong suốt giờ thi.</p>
-							<p style = "color:red" class="font-semibold mb-1">- Không trao đổi, làm ồn trong giờ thi.</p>
-							<p style = "color:red" class="font-semibold mb-1">- Không sử dụng tài liệu.</p>
+                            <p class="font-semibold mb-1">Quy định phòng thi trực tuyến:</p>
+                            <ul class="list-disc list-inside space-y-1 text-emerald-900/90">
+                                <li>Cấu trúc bám sát <strong>Công văn 7991</strong>: 3đ Trắc nghiệm + 4đ Đúng/Sai + 3đ Tự luận Python.</li>
+                                <li><strong>Phần III tích hợp Python IDLE:</strong> Đề bài ở trên, bên dưới chia đôi Code &amp; Kết quả chạy (hỗ trợ <code class="bg-white px-1 rounded">input()</code>).</li>
+                                <li>Không thoát Toàn màn hình, không chuyển tab trong suốt giờ thi.</li>
+                            </ul>
                         </div>
                     </div>
 
@@ -627,7 +633,8 @@
             </div>
             <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
                 <input type="password" id="teacher-password-input" required placeholder="Nhập mật khẩu..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                <div class="flex justify-end gap-2">
+                <p class="text-xs text-slate-400">Mật khẩu mặc định: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">123456</code></p>
+                <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-teacher-login')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold cursor-pointer">Hủy</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Đăng nhập</button>
                 </div>
@@ -776,7 +783,7 @@
             <h3 id="modal-student-acc-title" class="text-lg font-extrabold text-slate-900 mb-4">Thêm tài khoản học sinh</h3>
             <form onsubmit="handleSaveStudentAccount(event)" class="space-y-3">
                 <input type="text" id="acc-input-username" required placeholder="Số báo danh (vd: hs10a5_01)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono">
-                <input type="text" id="acc-input-password" required placeholder="Mật khẩu" value="pct12345" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono">
+                <input type="text" id="acc-input-password" required placeholder="Mật khẩu" value="123456" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono">
                 <input type="text" id="acc-input-fullname" required placeholder="Họ và tên học sinh" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                 <input type="text" id="acc-input-class" required placeholder="Lớp (vd: 10A5)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                 <div class="flex justify-end gap-2 pt-2">
@@ -800,7 +807,7 @@
                 </label>
             </div>
             <form onsubmit="handleBulkImportStudents(event)" class="space-y-3">
-                <textarea id="bulk-students-text" rows="7" required placeholder="hs10a5_01&#9;pct12345&#9;Nguyễn Văn An&#9;10A5" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+                <textarea id="bulk-students-text" rows="7" required placeholder="hs10a5_01&#9;123456&#9;Nguyễn Văn An&#9;10A5" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-bulk-students')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold cursor-pointer">Hủy</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Nạp danh sách</button>
@@ -2699,7 +2706,7 @@
         let studentAccounts = [];
         let submissions = [];
         let deletedSubmissionIds = new Set();
-        let teacherPassword = localStorage.getItem(STORAGE_KEYS.TEACHER_PASS) || 'pct12345';
+        let teacherPassword = localStorage.getItem(STORAGE_KEYS.TEACHER_PASS) || '123456';
         let isTeacherAuthenticated = false;
         let editingQuestion = null;
         let editingStudentAccountId = null;
@@ -3230,6 +3237,10 @@ _result_stderr = _err_buf.getvalue()
                         if (Array.isArray(data.mcqBank)) { mcqBank = data.mcqBank; localStorage.setItem(STORAGE_KEYS.MCQ_BANK, JSON.stringify(mcqBank)); }
                         if (Array.isArray(data.tfBank)) { tfBank = data.tfBank; localStorage.setItem(STORAGE_KEYS.TF_BANK, JSON.stringify(tfBank)); }
                         if (Array.isArray(data.essayBank)) { essayBank = data.essayBank; localStorage.setItem(STORAGE_KEYS.ESSAY_BANK, JSON.stringify(essayBank)); }
+                        // Ngân hàng trên cloud có thể còn đáp án cũ (toàn A): ép đáp án chuẩn và ghi đè lại lên cloud
+                        if (Array.isArray(data.mcqBank) || Array.isArray(data.tfBank)) {
+                            if (applyDefaultAnswers()) { syncSettingsToCloud(); }
+                        }
                         if (Array.isArray(data.studentAccounts)) { studentAccounts = data.studentAccounts; localStorage.setItem(STORAGE_KEYS.STUDENT_ACCOUNTS, JSON.stringify(studentAccounts)); updateStudentAccountBadges(); checkLiveStudentCredentials(); verifyActiveExamSingleSession(); }
                         if (data.teacherPassword) { teacherPassword = data.teacherPassword; localStorage.setItem(STORAGE_KEYS.TEACHER_PASS, teacherPassword); }
                         if (isTeacherAuthenticated) { renderQuestionBank(); renderStudentAccountsTable(); }
@@ -3328,6 +3339,29 @@ _result_stderr = _err_buf.getvalue()
             } catch (e) {}
         }
 
+        // Ép đáp án chuẩn (theo đề cương) cho các câu mặc định; trả về true nếu có thay đổi
+        function applyDefaultAnswers() {
+            let changed = false;
+            try {
+                const STALE_IDS = new Set(['mcq_Bài14_28', 'tf_Bài19_92']);
+                const defM = Object.fromEntries(DEFAULT_MCQ_BANK.map(x => [x.id, x]));
+                const defT = Object.fromEntries(DEFAULT_TF_BANK.map(x => [x.id, x]));
+                const beforeM = JSON.stringify(mcqBank), beforeT = JSON.stringify(tfBank);
+                mcqBank = (mcqBank || []).filter(x => !STALE_IDS.has(x.id)).map(x => defM[x.id] ? { ...x, options: defM[x.id].options, answer: defM[x.id].answer } : x);
+                tfBank = (tfBank || []).filter(x => !STALE_IDS.has(x.id)).map(x => defT[x.id] ? { ...x, statements: defT[x.id].statements } : x);
+                const haveM = new Set(mcqBank.map(x => x.id)), haveT = new Set(tfBank.map(x => x.id));
+                if (!haveM.has('mcq_Bài19_92')) mcqBank.push(defM['mcq_Bài19_92']);
+                if (!haveT.has('tf_Bài14_28')) tfBank.push(defT['tf_Bài14_28']);
+                const num = q => parseInt((String(q.id).match(/_(\d+)$/) || [0, 1e9])[1], 10);
+                mcqBank.sort((a, b) => num(a) - num(b));
+                tfBank.sort((a, b) => num(a) - num(b));
+                changed = beforeM !== JSON.stringify(mcqBank) || beforeT !== JSON.stringify(tfBank);
+                localStorage.setItem(STORAGE_KEYS.MCQ_BANK, JSON.stringify(mcqBank));
+                localStorage.setItem(STORAGE_KEYS.TF_BANK, JSON.stringify(tfBank));
+            } catch (syncErr) {}
+            return changed;
+        }
+
         function loadLocalData() {
             try {
                 const c = localStorage.getItem(STORAGE_KEYS.CONFIG); if (c) examConfig = { ...DEFAULT_EXAM_CONFIG, ...JSON.parse(c) };
@@ -3349,6 +3383,7 @@ _result_stderr = _err_buf.getvalue()
                         localStorage.setItem(STORAGE_KEYS.TF_BANK, JSON.stringify(tfBank));
                     }
                 }
+                applyDefaultAnswers();
                 const e = localStorage.getItem(STORAGE_KEYS.ESSAY_BANK); essayBank = e ? JSON.parse(e) : [...DEFAULT_ESSAY_BANK];
                 const a = localStorage.getItem(STORAGE_KEYS.STUDENT_ACCOUNTS); studentAccounts = a ? JSON.parse(a) : [...DEFAULT_STUDENT_ACCOUNTS];
                 const s = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS); submissions = s ? JSON.parse(s) : [];
@@ -4174,7 +4209,7 @@ _result_stderr = _err_buf.getvalue()
             document.getElementById('bank-list-mcq').innerHTML = mcqBank.map((q, i) => `
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-start justify-between gap-3">
                     <div class="flex-1 text-xs space-y-1">
-                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold">Câu ${i + 1} • ${escapeHTML(q.lesson)} • ${escapeHTML(q.level)}</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold">Câu ${(String(q.id).match(/_(\d+)$/) || [null, i + 1])[1]} • ${escapeHTML(q.lesson)} • ${escapeHTML(q.level)}</span>
                         <p class="text-sm font-semibold text-slate-900 whitespace-pre-wrap">${escapeHTML(q.question)}</p>
                         <p class="text-emerald-700 font-semibold whitespace-pre-wrap font-mono text-xs sm:text-sm">Đáp án đúng: ${letters[q.answer]}. ${escapeHTML(q.options[q.answer])}</p>
                     </div>
@@ -4185,7 +4220,7 @@ _result_stderr = _err_buf.getvalue()
             document.getElementById('bank-list-tf').innerHTML = tfBank.map((q, i) => `
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-start justify-between gap-3">
                     <div class="flex-1 text-xs space-y-1">
-                        <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">Câu II.${i + 1} • ${escapeHTML(q.lesson)}</span>
+                        <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">Câu ${(String(q.id).match(/_(\d+)$/) || [null, i + 1])[1]} • ${escapeHTML(q.lesson)}</span>
                         <p class="text-sm font-semibold text-slate-900 whitespace-pre-wrap">${escapeHTML(q.question)}</p>
                         <p class="text-slate-600">${q.statements.map((st, si) => `${['a','b','c','d'][si]}) ${st.correct ? 'Đ' : 'S'}`).join(' • ')}</p>
                     </div>
