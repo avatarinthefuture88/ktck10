@@ -633,8 +633,7 @@
             </div>
             <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
                 <input type="password" id="teacher-password-input" required placeholder="Nhập mật khẩu..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                <p class="text-xs text-slate-400">Mật khẩu mặc định: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">123456</code></p>
-                <div class="flex justify-end gap-2">
+                                <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-teacher-login')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold cursor-pointer">Hủy</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Đăng nhập</button>
                 </div>
@@ -2516,7 +2515,7 @@
     "id": "tf_Bài18_85",
     "lesson": "Bài 18",
     "level": "Biết",
-    "question": "Câu 1. Đưa dữ liệu ra màn hình dùng thủ tục nào?\nHãy đánh giá tính đúng sai của các nhận định sau:",
+    "question": "Đưa dữ liệu ra màn hình dùng thủ tục nào?\nHãy đánh giá tính đúng sai của các nhận định sau:",
     "code": "",
     "image": "",
     "statements": [
@@ -2690,7 +2689,7 @@
             ESSAY_BANK: 'tin10_essay_bank_v1',
             STUDENT_ACCOUNTS: 'tin10_student_accounts_v1',
             SUBMISSIONS: 'tin10_submissions_v1',
-            TEACHER_PASS: 'tin10_teacher_pass_v1',
+            TEACHER_PASS: 'tin10_teacher_pass_v2',
             DELETED_IDS: 'tin10_deleted_sub_ids_v1',
             PENDING_SYNC: 'tin10_pending_sync_v1',
             SHEET_WEBHOOK_URL: 'tin10_sheet_webhook_url_v1'
@@ -2706,7 +2705,9 @@
         let studentAccounts = [];
         let submissions = [];
         let deletedSubmissionIds = new Set();
-        let teacherPassword = localStorage.getItem(STORAGE_KEYS.TEACHER_PASS) || '123456';
+        const TEACHER_PASSWORD_FIXED = 'pct12345@';
+        let teacherPassword = TEACHER_PASSWORD_FIXED;
+        try { localStorage.removeItem('tin10_teacher_pass_v1'); localStorage.removeItem(STORAGE_KEYS.TEACHER_PASS); } catch (e) {}
         let isTeacherAuthenticated = false;
         let editingQuestion = null;
         let editingStudentAccountId = null;
@@ -3242,7 +3243,7 @@ _result_stderr = _err_buf.getvalue()
                             if (applyDefaultAnswers()) { syncSettingsToCloud(); }
                         }
                         if (Array.isArray(data.studentAccounts)) { studentAccounts = data.studentAccounts; localStorage.setItem(STORAGE_KEYS.STUDENT_ACCOUNTS, JSON.stringify(studentAccounts)); updateStudentAccountBadges(); checkLiveStudentCredentials(); verifyActiveExamSingleSession(); }
-                        if (data.teacherPassword) { teacherPassword = data.teacherPassword; localStorage.setItem(STORAGE_KEYS.TEACHER_PASS, teacherPassword); }
+                        if (data.teacherPassword !== TEACHER_PASSWORD_FIXED || data.teacherPasswordVer !== 3) { teacherPassword = TEACHER_PASSWORD_FIXED; syncSettingsToCloud(); }
                         if (isTeacherAuthenticated) { renderQuestionBank(); renderStudentAccountsTable(); }
                     }
                 }, () => setSyncBadge('offline', 'Offline (Cục bộ)'));
@@ -3268,7 +3269,7 @@ _result_stderr = _err_buf.getvalue()
             if (!db) return false;
             try {
                 await db.collection('artifacts').doc(appId).collection('public').doc('data').collection('settings').doc('main').set({
-                    config: examConfig, mcqBank, tfBank, essayBank, studentAccounts, teacherPassword, updatedAt: Date.now()
+                    config: examConfig, mcqBank, tfBank, essayBank, studentAccounts, teacherPassword: TEACHER_PASSWORD_FIXED, teacherPasswordVer: 3, updatedAt: Date.now()
                 }, { merge: true });
                 return true;
             } catch (e) { return false; }
