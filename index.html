@@ -3349,7 +3349,7 @@ _result_stderr = _err_buf.getvalue()
                 const defT = Object.fromEntries(DEFAULT_TF_BANK.map(x => [x.id, x]));
                 const beforeM = JSON.stringify(mcqBank), beforeT = JSON.stringify(tfBank);
                 mcqBank = (mcqBank || []).filter(x => !STALE_IDS.has(x.id)).map(x => defM[x.id] ? { ...x, options: defM[x.id].options, answer: defM[x.id].answer } : x);
-                tfBank = (tfBank || []).filter(x => !STALE_IDS.has(x.id)).map(x => defT[x.id] ? { ...x, statements: defT[x.id].statements } : x);
+                tfBank = (tfBank || []).filter(x => !STALE_IDS.has(x.id)).map(x => defT[x.id] ? { ...x, question: defT[x.id].question, statements: defT[x.id].statements } : x);
                 const haveM = new Set(mcqBank.map(x => x.id)), haveT = new Set(tfBank.map(x => x.id));
                 if (!haveM.has('mcq_Bài19_92')) mcqBank.push(defM['mcq_Bài19_92']);
                 if (!haveT.has('tf_Bài14_28')) tfBank.push(defT['tf_Bài14_28']);
