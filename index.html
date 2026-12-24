@@ -3063,8 +3063,8 @@
             } catch (loadErr) {
                 try {
                     const res = await runOfflinePythonFallback(code, stdinText, idx);
-                    let finalOut = '=== RESTART: Shell Python 3 (Offline) ===\n';
-                    if (res.inputEcho) finalOut += '[Input]: ' + res.inputEcho.trim() + '\n';
+                    let finalOut = '';
+                    if (res.inputEcho) finalOut += res.inputEcho.trim() + '\n';
                     if (res.outVal) finalOut += res.outVal + '\n';
                     if (!res.inputEcho && !res.outVal) {
                         finalOut += '(Chương trình chạy xong, không có dữ liệu in ra màn hình)';
@@ -3118,11 +3118,11 @@ _result_stderr = _err_buf.getvalue()
                 const errVal = String(py.globals.get('_result_stderr') || '');
                 const rtErr = String(py.globals.get('_runtime_err') || '');
 
-                let finalOut = '=== RESTART: Shell Python 3 ===\n';
-                if (inputEcho) finalOut += '[Input]: ' + inputEcho.trim() + '\n';
+                let finalOut = '';
+                if (inputEcho) finalOut += inputEcho.trim() + '\n';
                 if (outVal) finalOut += outVal;
-                if (errVal) finalOut += '\n[stderr]:\n' + errVal;
-                if (rtErr) finalOut += '\n[Lỗi Python]:\n' + rtErr;
+                if (errVal) finalOut += (finalOut ? '\n' : '') + '[stderr]:\n' + errVal;
+                if (rtErr) finalOut += (finalOut ? '\n' : '') + '[Lỗi Python]:\n' + rtErr;
                 if (!inputEcho && !outVal && !errVal && !rtErr) {
                     finalOut += '(Chương trình chạy xong, không có dữ liệu in ra màn hình)';
                 }
@@ -3171,15 +3171,84 @@ _result_stderr = _err_buf.getvalue()
             }
         }
 
+        function pyEditorInsert(el, text) {
+            // Dùng execCommand để giữ lịch sử Ctrl+Z; dự phòng bằng cách gán trực tiếp
+            el.focus();
+            let ok = false;
+            try { ok = document.execCommand('insertText', false, text); } catch (err) { ok = false; }
+            if (!ok) {
+                const st = el.selectionStart, en = el.selectionEnd;
+                el.value = el.value.substring(0, st) + text + el.value.substring(en);
+                el.selectionStart = el.selectionEnd = st + text.length;
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }
+        function pyLineEndsWithColon(line) {
+            // Bỏ phần chú thích # (không nằm trong chuỗi) rồi xem dòng có kết thúc bằng dấu :
+            let q = null, out = '';
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (q) { out += ch; if (ch === '\\') { out += line[i + 1] || ''; i++; } else if (ch === q) q = null; }
+                else if (ch === '"' || ch === "'") { q = ch; out += ch; }
+                else if (ch === '#') break;
+                else out += ch;
+            }
+            return out.replace(/\s+$/, '').endsWith(':');
+        }
         function handlePythonTabKey(e) {
+            if (e.isComposing) return;
+            const el = e.target;
+            const INDENT = '    ';
+            const val = el.value, start = el.selectionStart, end = el.selectionEnd;
+
+            if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+                e.preventDefault();
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.substring(lineStart, start);
+                let indent = (beforeCursor.match(/^[ \t]*/) || [''])[0].replace(/\t/g, INDENT);
+                if (pyLineEndsWithColon(beforeCursor)) indent += INDENT;
+                pyEditorInsert(el, '\n' + indent);
+                return;
+            }
+
             if (e.key === 'Tab') {
                 e.preventDefault();
-                const el = e.target;
-                const start = el.selectionStart;
-                const end = el.selectionEnd;
-                el.value = el.value.substring(0, start) + '    ' + el.value.substring(end);
-                el.selectionStart = el.selectionEnd = start + 4;
-                el.dispatchEvent(new Event('input'));
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const multi = val.substring(start, end).includes('\n');
+                if (!multi && !e.shiftKey) { pyEditorInsert(el, INDENT); return; }
+                // Thụt lề / lùi lề nhiều dòng (hoặc Shift+Tab)
+                let blockEnd = val.indexOf('\n', end); if (blockEnd === -1) blockEnd = val.length;
+                const block = val.substring(lineStart, blockEnd);
+                const lines = block.split('\n');
+                const newLines = lines.map(l => e.shiftKey ? l.replace(/^( {1,4}|\t)/, '') : INDENT + l);
+                const newBlock = newLines.join('\n');
+                el.setSelectionRange(lineStart, blockEnd);
+                pyEditorInsert(el, newBlock);
+                el.setSelectionRange(lineStart, lineStart + newBlock.length);
+                return;
+            }
+
+            if (e.key === ':' && start === end) {
+                // Gõ else: / elif ...: / except ...: / finally: -> tự lùi ra một cấp để thẳng hàng với if/try/for
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.substring(lineStart, start);
+                if (/^ {4,}(else|finally|try)\s*$/.test(beforeCursor) || /^ {4,}(elif|except)\b[^:]*$/.test(beforeCursor)) {
+                    el.setSelectionRange(lineStart, lineStart + 4);
+                    pyEditorInsert(el, '');
+                    el.setSelectionRange(start - 4, start - 4);
+                }
+                return;
+            }
+
+            if (e.key === 'Backspace' && start === end && start > 0) {
+                // Xóa nhanh một cấp thụt lề (4 dấu cách) khi con trỏ đang sau khoảng trắng đầu dòng
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.substring(lineStart, start);
+                if (beforeCursor.length >= 4 && /^ +$/.test(beforeCursor) && beforeCursor.length % 4 === 0) {
+                    e.preventDefault();
+                    el.setSelectionRange(start - 4, start);
+                    pyEditorInsert(el, '');
+                }
             }
         }
 
@@ -3776,7 +3845,7 @@ _result_stderr = _err_buf.getvalue()
                         <div class="flex flex-col bg-slate-900">
                             <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex justify-between">
                                 <span>main.py — Mã nguồn Python</span>
-                                <span>Nhấn Tab để thụt lề</span>
+                                <span>Tự thụt lề sau dấu : • Tab / Shift+Tab</span>
                             </div>
                             <textarea id="essay-editor-${idx}" rows="13" spellcheck="false"
                                 oninput="handleEssayInput(${idx}, this.value)"
